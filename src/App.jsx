@@ -7,7 +7,6 @@ import Customize from "./pages/Customize"
 import QrCode from "./pages/Qrcode"
 import Mylinks from "./pages/Mylinks"
 import Preview from "./pages/Preview"
-import Stickers from "./pages/Stickers"
 import SharedProfile from "./pages/SharedProfile"
 import { AuthProvider } from "./context/AuthContext"
 import { Toaster } from "react-hot-toast"
@@ -35,7 +34,6 @@ function App() {
             <Route path="/Signup" element={<Signup />} />
             <Route path="/Mylinks" element={<LayoutWithSidebar><Mylinks /></LayoutWithSidebar>} />
             <Route path="/Customize" element={<LayoutWithSidebar><Customize /></LayoutWithSidebar>} />
-            <Route path="/Stickers" element={<LayoutWithSidebar><Stickers /></LayoutWithSidebar>} />
             <Route path="/Qrcode" element={<LayoutWithSidebar><QrCode /></LayoutWithSidebar>} />
             <Route path="/Preview" element={<Preview />} />
             <Route path="/:username" element={<SharedProfile />} />

@@ -1,4 +1,4 @@
-import { templates} from '../data/templates';
+import { templates } from '../data/templates';
 import React, { useState, useEffect } from 'react';
 import CustomizeSidebar from "../Navigation/CustomizeSidebar";
 import Preview from "./Preview";
@@ -8,27 +8,27 @@ import { db } from "../firebase";
 import { doc, setDoc, getDoc, collection, getDocs } from "firebase/firestore";
 
 function LivePreview({ profile }) {
-const getButtonStyle = () => {
-  const baseStyle =
-    "w-full p-4 text-center transition-all duration-200 flex items-center justify-between group";
+  const getButtonStyle = () => {
+    const baseStyle =
+      "w-full p-4 text-center transition-all duration-200 flex items-center justify-between group";
 
-  let style = "";
-  if (profile.templateId) {
-    const template = templates.find(t => t.id === profile.templateId);
-    if (template?.extraButtonClasses) {
-      style += " " + template.extraButtonClasses;
+    let style = "";
+    if (profile.templateId) {
+      const template = templates.find(t => t.id === profile.templateId);
+      if (template?.extraButtonClasses) {
+        style += " " + template.extraButtonClasses;
+      }
     }
-  }
 
-  switch (profile.buttonStyle) {
-    case "square":
-      return baseStyle + " rounded-none" + style;
-    case "pill":
-      return baseStyle + " rounded-full" + style;
-    default:
-      return baseStyle + " rounded-xl" + style;
-  }
-};
+    switch (profile.buttonStyle) {
+      case "square":
+        return baseStyle + " rounded-none" + style;
+      case "pill":
+        return baseStyle + " rounded-full" + style;
+      default:
+        return baseStyle + " rounded-xl" + style;
+    }
+  };
 
 
   const getBackgroundStyle = () => {
@@ -52,25 +52,6 @@ const getButtonStyle = () => {
       className="h-full rounded-2xl p-6 overflow-y-auto relative"
       style={getBackgroundStyle()}
     >
-      {/* Stickers Overlay */}
-      {profile.stickers && profile.stickers.map((sticker) => (
-        <img
-          key={sticker.id}
-          src={sticker.src}
-          alt={sticker.name}
-          className="absolute object-contain"
-          style={{
-            left: sticker.x || 0,
-            top: sticker.y || 0,
-            width: sticker.width || 60,
-            height: sticker.height || 60,
-            transform: `rotate(${sticker.rotation || 0}deg)`,
-            zIndex: sticker.zIndex || 1,
-            pointerEvents: 'none'
-          }}
-        />
-      ))}
-
       <div className="text-center mb-8">
         {/* Profile Picture */}
         <div className="w-24 h-24 mx-auto mb-4 rounded-full border-4 border-white/20 overflow-hidden bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center">
@@ -141,8 +122,7 @@ export default function Customize() {
     buttonStyle: "rounded",
     buttonColor: "#000000",
     templateId: null,
-    links: [],
-    stickers: []
+    links: []
   });
 
   // Load profile and links from Firestore on component mount

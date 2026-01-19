@@ -6,7 +6,6 @@ import { useAuth } from '../context/AuthContext';
 const navItems = [
     { title: 'My Links', route: '/Mylinks', icon: <Link size={18} /> },
     { title: 'Customize', route: '/Customize', icon: <Palette size={18} /> },
-    { title: 'Stickers', route: '/Stickers', icon: <Layers size={18} /> },
     { title: 'QR Code', route: '/Qrcode', icon: <QrCode size={18} /> },
 ];
 

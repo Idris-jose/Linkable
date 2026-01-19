@@ -160,38 +160,6 @@ export default function Preview({
         >
 
 
-          {/* Stickers Layer or Editing Overlay */}
-          {!isEditing && profile.stickers && profile.stickers.length > 0 && (
-            <div className="absolute inset-0 pointer-events-none z-0">
-              {profile.stickers.map((sticker) => (
-                <img
-                  key={sticker.id}
-                  src={sticker.src}
-                  alt={sticker.name}
-                  className="absolute object-contain"
-                  style={{
-                    left: `${sticker.x}px`,
-                    top: `${sticker.y}px`,
-                    width: `${sticker.width}px`,
-                    height: `${sticker.height}px`,
-                    transform: `rotate(${sticker.rotation || 0}deg)`,
-                    pointerEvents: 'none'
-                  }}
-                />
-              ))}
-            </div>
-          )}
-          {isEditing && children}
-
-          {/* Drop Indicator for Editing */}
-          {isEditing && isOver && (
-            <div className="absolute inset-0 bg-indigo-500 bg-opacity-10 pointer-events-none z-50 flex items-center justify-center rounded-xl">
-              <div className="bg-white rounded-lg shadow-lg p-4 transform -translate-x-1/2 -translate-y-1/2">
-                <p className="text-indigo-600 font-semibold">Drop sticker here</p>
-              </div>
-            </div>
-          )}
-
           {/* Profile Content using ProfileCard */}
           <div className="relative z-10">
             <ProfileCard
